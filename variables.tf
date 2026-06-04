@@ -12,11 +12,24 @@ variable "target_node" {
   default     = "pve"
 }
 
-variable "vm_configs_dir" {
-  description = "Vm Configuration directory"
-  type        = string
-  default     = "vm_configs"
+# variable "vm_configs_dir" {
+#   description = "Vm Configuration directory"
+#   type        = string
+#   default     = "vm_configs"
+# }
+
+variable "vm_config_files" {
+  description = "Liste des chemins vers les fichiers YAML (si vide, utilise vm_configs_dir)"
+  type        = list(string)
+  default     = []
 }
+
+variable "vm_configs_dir" {
+  description = "Dossier contenant les fichiers YAML (utilisé si vm_config_files est vide)"
+  type        = string
+  default     = ""
+}
+
 
 variable "http_server_url" {
   description = "The http server ip"
