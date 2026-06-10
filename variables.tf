@@ -42,3 +42,9 @@ variable "template_vars" {
   type        = map(string)
   default     = {}
 }
+
+variable "fleet_type" {
+  description = "The type of the fleet [container|vm]"
+  type = string
+  default = "vm"
+}
