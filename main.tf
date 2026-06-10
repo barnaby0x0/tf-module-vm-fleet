@@ -21,8 +21,8 @@ locals {
 
   # Si vm_config_files est vide, on scanne le dossier
   resolved_files = coalescelist(
-    var.vm_config_files,
-    var.vm_configs_dir != "" ? [for f in fileset(var.vm_configs_dir, "*.yaml") : "${var.vm_configs_dir}/${f}"] : []
+    var.config_files,
+    var.configs_dir != "" ? [for f in fileset(var.configs_dir, "*.yaml") : "${var.configs_dir}/${f}"] : []
   )
 
   vm_configs = [

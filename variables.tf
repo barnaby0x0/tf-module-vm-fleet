@@ -18,13 +18,13 @@ variable "target_node" {
 #   default     = "vm_configs"
 # }
 
-variable "vm_config_files" {
+variable "config_files" {
   description = "Liste des chemins vers les fichiers YAML (si vide, utilise vm_configs_dir)"
   type        = list(string)
   default     = []
 }
 
-variable "vm_configs_dir" {
+variable "configs_dir" {
   description = "Dossier contenant les fichiers YAML (utilisé si vm_config_files est vide)"
   type        = string
   default     = ""
