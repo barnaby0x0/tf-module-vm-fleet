@@ -11,7 +11,7 @@ locals {
     var.configs_dir != "" ? [for f in fileset(var.configs_dir, "*.yaml") : "${var.configs_dir}/${f}"] : []
   )
 
-  vm_configs = [
+  configs = [
     for file in local.resolved_files :
       base64encode(templatefile(file, local.merged_template_vars))
   ]
@@ -22,5 +22,13 @@ module "vms" {
   count          = var.fleet_type == "vm" ? 1 : 0
   proxmox_url    = var.proxmox_url
   api_token      = var.api_token
-  vm_definitions = local.vm_configs
+  vm_definitions = local.configs
+}
+
+module "containers" {
+  source         = "git::https://gitlab.com/devops-0x0/tf-module-containers.git?ref=main"
+  count          = var.fleet_type == "vm" ? 1 : 0
+  proxmox_url    = var.proxmox_url
+  api_token      = var.api_token
+  definitions = local.configs
 }
