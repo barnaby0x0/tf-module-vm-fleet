@@ -32,3 +32,11 @@ module "containers" {
   # api_token      = var.api_token
   definitions = local.configs
 }
+
+output "name" {
+  value = local.merged_template_vars
+}
+
+output "configs" {
+  value = local.configs
+}
