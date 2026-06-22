@@ -18,7 +18,7 @@ locals {
 }
 
 module "vms" {
-  source         = "git::https://gitlab.com/devops-0x0/tf-module-vms.git?ref=main"
+  source         = "git::https://gitlab.com/devops-0x0/tf-module-vms.git?ref=1.0.0"
   count          = var.fleet_type == "vm" ? 1 : 0
   # proxmox_url    = var.proxmox_url
   # api_token      = var.api_token
@@ -26,7 +26,7 @@ module "vms" {
 }
 
 module "containers" {
-  source         = "git::https://gitlab.com/devops-0x0/tf-module-containers.git?ref=main"
+  source         = "git::https://gitlab.com/devops-0x0/tf-module-containers.git?ref=1.0.0"
   count          = var.fleet_type == "container" ? 1 : 0
   # proxmox_url    = var.proxmox_url
   # api_token      = var.api_token
