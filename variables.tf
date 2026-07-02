@@ -24,11 +24,11 @@ variable "configs_dir" {
   default     = ""
 }
 
-variable "http_server_url" {
-  description = "The http server ip"
-  type        = string
-  default     = "192.168.1.31:8080"
-}
+# variable "http_server_url" {
+#   description = "The http server ip"
+#   type        = string
+#   default     = "192.168.1.31:8080"
+# }
 
 variable "template_vars" {
   description = "Variables to pass to the YAML templates"
