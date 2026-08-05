@@ -18,13 +18,13 @@ locals {
 }
 
 module "vms" {
-  source         = "git::https://gitlab.com/devops-0x0/tf-module-vms.git?ref=main"
+  source         = "git::https://gitlab.com/devops-0x0/tf-module-vms.git?ref=1.1.1"
   count          = var.fleet_type == "vm" ? 1 : 0
   vm_definitions = local.configs
 }
 
 module "containers" {
-  source         = "git::https://gitlab.com/devops-0x0/tf-module-containers.git?ref=main"
+  source         = "git::https://gitlab.com/devops-0x0/tf-module-containers.git?ref=1.1.1"
   count          = var.fleet_type == "container" ? 1 : 0
   definitions = local.configs
 }
