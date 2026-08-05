@@ -14,7 +14,7 @@ variable "target_node" {
 
 variable "config_files" {
   description = "Liste des chemins vers les fichiers YAML (si vide, utilise vm_configs_dir)"
-  type        = list(string)
+  type        = list(list(string))
   default     = []
 }
 
@@ -24,12 +24,6 @@ variable "configs_dir" {
   default     = ""
 }
 
-# variable "http_server_url" {
-#   description = "The http server ip"
-#   type        = string
-#   default     = "192.168.1.31:8080"
-# }
-
 variable "template_vars" {
   description = "Variables to pass to the YAML templates"
   type        = map(string)
@@ -38,6 +32,6 @@ variable "template_vars" {
 
 variable "fleet_type" {
   description = "The type of the fleet [container|vm]"
-  type = string
-  default = "vm"
+  type        = string
+  default     = "vm"
 }
