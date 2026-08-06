@@ -73,7 +73,7 @@ module "vms" {
 }
 
 module "containers" {
-  source      = "git::https://gitlab.com/devops-0x0/tf-module-containers.git?ref=main"
+  source      = "git::https://gitlab.com/devops-0x0/tf-module-containers.git?ref=yamlutils"
   count       = var.fleet_type == "container" ? 1 : 0
   definitions = local.configs
 }
